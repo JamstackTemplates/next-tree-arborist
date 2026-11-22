@@ -1,0 +1,22 @@
+{
+  "templateId": "next-tree-arborist",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "48bb9536528959493485543bcce12f5cbc64addb63918daa3c643843a8f9c6de",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 189688
+    },
+    {
+      "mode": "dark",
+      "sha256": "f953c5753f0b049256f088f2bb6f862d7f3947415d7a13c32f0650a7a8e9dbc0",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 169709
+    }
+  ]
+}

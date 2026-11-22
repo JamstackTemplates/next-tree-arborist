@@ -72,3 +72,16 @@ and Pages never import/read it. Keep site.config.json, the form and workflow out
 light/dark captures after a fresh normal build and run node --test jamstacks/config.test.mjs separately.
 Each new template needs its own business-led layout/fonts/art and OG image; do not ship the neutral
 starter as a final design. Remove `plan/` and `.claude/skills/` before publishing a gallery template once reviewed.
+
+## File ownership (Tall Timber Tree Care)
+
+- `content/business.ts`: shared name, contact details, crew yard landmark, 7 `officeHours` records and Contact checklist.
+- `content/services.ts`: services, guide `fromPrice` (50–10000 USD or null), `quoteOnly` and 3 `featured` trades.
+- `content/pruning-cuts.ts`: interactive Pruning Cut Planner entries linked to `content/services.ts`.
+- `content/crew.ts`: crew roster and credential patches.
+- `content/storm.ts`: `stormLine.active` toggle, active/resting copy and 4-tier `triage` ladder.
+- `content/history.ts`: ascending growth-ring history milestones.
+- `content/areas.ts`: service areas and topo map coordinates.
+- `content/validate.ts`: item-specific validators exercised by `tests/content.test.ts`.
+- `app/**/page.tsx`: route-ordered page copy as JSX children of compound section components in `components/*-sections.tsx`.
+- `components/art/*`: shared inline SVG art library (`SawnRound`, `HeroTopDownArt`, `ClimbingHelmet`, `CredentialPatch`, `PruningTreeArt`, `ForestParkTopoMap`, `StormSceneArt`, `HalfGroundStumpArt`, `Felled404Art`, icons).

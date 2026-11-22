@@ -28,11 +28,15 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="button button-quiet" onClick={copy}>
-        Copy address
+      <button type="button" className="button button-quiet text-sm py-1.5 px-3 min-h-10" onClick={copy}>
+        Copy email
       </button>
-      <span className="copy-status text-[.9375rem] text-muted" role="status" aria-live="polite">
-        {state === 'copied' ? 'Copied to clipboard.' : state === 'failed' ? 'Couldn’t copy — select the address instead.' : ''}
+      <span className="copy-status font-mono-stamp text-xs text-muted" role="status" aria-live="polite">
+        {state === 'copied'
+          ? 'Copied to clipboard.'
+          : state === 'failed'
+            ? 'Could not copy — select the address instead.'
+            : ''}
       </span>
     </>
   );

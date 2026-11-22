@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Tall Timber Tree Care",
+  "description": "Certified arborists in north and northwest Portland for tree removal, pruning, stump grinding, risk assessments and storm call-outs.",
+  "domain": "next-tree-arborist.jamstacks.net",
+  "timeZone": "America/Los_Angeles",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

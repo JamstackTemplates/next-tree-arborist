@@ -1,0 +1,19 @@
+{
+  "name": "Tall Timber Tree Care",
+  "description": "A forest-green arborist theme for tree-care companies: routed park-sign service planks for removals, pruning and stump grinding with guide prices, an interactive pruning-cut planner, a growth-ring company history, certified-arborist crew patches, a storm call-out line with triage guidance, office hours and a Jamstacks contact component for quote enquiries.",
+  "tech": "next",
+  "type": "tree",
+  "style": "arborist",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}
