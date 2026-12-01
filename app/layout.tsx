@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: business.name,
     title: business.name,
     description: site.description || business.introduction,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: 'Tall Timber Tree Care — Removals, Pruning, Stump grinding' }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: `${business.name} — Removals, Pruning, Stump grinding` }],
   },
   twitter: {
     card: 'summary_large_image',

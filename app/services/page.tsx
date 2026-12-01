@@ -7,12 +7,14 @@ import {
   RiggingRemovals,
   StumpGrindingSection,
 } from '../../components/services-sections';
+import { serviceArea } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Services & Guide Prices',
-  description:
-    'Tree removals, selective pruning, stump grinding, TRAQ risk assessments and storm clean-up with clear guide prices in north and northwest Portland.',
+  description: serviceArea
+    ? `Tree removals, selective pruning, stump grinding, TRAQ risk assessments and storm clean-up with clear guide prices in ${serviceArea}.`
+    : 'Tree removals, selective pruning, stump grinding, TRAQ risk assessments and storm clean-up with clear guide prices.',
   alternates: { canonical: absoluteUrl('/services/') },
 };
 
@@ -84,7 +86,10 @@ export default function ServicesPage() {
             how close we can park the chipper.
           </p>
           <p>
-            We visit in person — <strong>free within our north and northwest Portland service area</strong>{' '}
+            We visit in person —{' '}
+            <strong>
+              {serviceArea ? `free within our ${serviceArea} service area` : 'free within our local service area'}
+            </strong>{' '}
             — and email a written quote with the exact scope and clean-up plan. Sending a quote
             enquiry never obligates you to go ahead, and no work is arranged until you approve the
             written quote and we agree on a day together.

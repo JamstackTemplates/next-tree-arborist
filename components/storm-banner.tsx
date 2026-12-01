@@ -42,7 +42,7 @@ export function StormLineBand({ state = stormLine }: { state?: StormLineState })
         </div>
 
         <div className="flex flex-wrap items-center gap-4 lg:shrink-0">
-          {state.active ? (
+          {state.active && business.phone ? (
             <a
               href={business.phoneHref}
               className="button-hivis px-5 py-2.5 text-xl sm:text-2xl"
@@ -94,17 +94,19 @@ export function ContactStormNotice({ state = stormLine }: { state?: StormLineSta
             </SiteLink>
           </p>
         </div>
-        <a
-          href={business.phoneHref}
-          className={
-            state.active
-              ? 'button-hivis shrink-0 text-base'
-              : 'button button-quiet shrink-0 font-mono-stamp text-base'
-          }
-        >
-          <PhoneIcon size={18} />
-          <span>{business.phone}</span>
-        </a>
+        {business.phone ? (
+          <a
+            href={business.phoneHref}
+            className={
+              state.active
+                ? 'button-hivis shrink-0 text-base'
+                : 'button button-quiet shrink-0 font-mono-stamp text-base'
+            }
+          >
+            <PhoneIcon size={18} />
+            <span>{business.phone}</span>
+          </a>
+        ) : null}
       </div>
     </aside>
   );

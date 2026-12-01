@@ -25,13 +25,13 @@ function assertUniqueIds(items: readonly { id: string }[], collection: string): 
 }
 
 export function validateBusiness(item: Business): void {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone', 'yardLandmark'] as const) {
+  for (const key of ['name', 'tagline', 'introduction', 'email'] as const) {
     if (!item[key].trim()) throw new Error(`business.${key}: required`);
   }
   if (!EMAIL_PATTERN.test(item.email)) {
     throw new Error(`business.email: "${item.email}" is not a valid public email`);
   }
-  validateHours(item.officeHours);
+  if (item.officeHours.length) validateHours(item.officeHours);
   if (!item.enquiries.title.trim()) throw new Error('business.enquiries.title: required');
   if (!item.enquiries.introduction.trim()) throw new Error('business.enquiries.introduction: required');
   if (!item.enquiries.usefulToInclude.length) {

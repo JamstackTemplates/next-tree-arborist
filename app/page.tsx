@@ -5,18 +5,19 @@ import {
   CrewPegRail,
   Hero,
   JobProcessTrunk,
+  renderAccentHeadline,
   RingsHistorySection,
   ServiceAreaTopo,
   ThreeTrades,
 } from '../components/home-sections';
 import { StormLineBand } from '../components/storm-banner';
-import { business } from '../content/business';
+import { business, serviceArea } from '../content/business';
 import { stormLine } from '../content/storm';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
 export const metadata: Metadata = {
-  title: `${business.name} — Certified Arborists in North & NW Portland`,
+  title: serviceArea ? `${business.name} — Certified Arborists in ${serviceArea}` : `${business.name} — Certified Arborists`,
   description: business.introduction,
   alternates: { canonical: absoluteUrl('/') },
 };
@@ -37,15 +38,11 @@ export default function HomePage() {
           </Hero.Credentials>
         }
       >
-        <Hero.Eyebrow>North &amp; Northwest Portland · Certified Arborists</Hero.Eyebrow>
-        <Hero.Heading>
-          Big trees, brought <em className="not-italic text-accent-ink">down to size.</em>
-        </Hero.Heading>
-        <Hero.Introduction>
-          Certified arborists for removals, pruning and stump grinding across north and northwest
-          Portland. We climb, rig and clean up, and you get a written quote before anyone starts a
-          saw.
-        </Hero.Introduction>
+        <Hero.Eyebrow>
+          {serviceArea ? `${serviceArea} · Certified Arborists` : 'Certified Arborists'}
+        </Hero.Eyebrow>
+        <Hero.Heading>{renderAccentHeadline(business.tagline)}</Hero.Heading>
+        <Hero.Introduction>{business.introduction}</Hero.Introduction>
       </Hero>
 
       {/* 2. Storm line band — Full-bleed hazard-tape dispatch strip */}

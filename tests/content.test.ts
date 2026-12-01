@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { areas } from '../content/areas.ts';
-import { business } from '../content/business.ts';
+import { business, useDemoAreas } from '../content/business.ts';
 import { credentials, crew } from '../content/crew.ts';
 import { history } from '../content/history.ts';
 import { pruningCuts } from '../content/pruning-cuts.ts';
@@ -127,19 +127,32 @@ test('LocalBusiness JSON-LD derives areas, office hours and offers from content 
   assert.equal(schema['@type'], 'LocalBusiness');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
+  if (business.phone) {
+    assert.equal(schema.telephone, business.phone);
+  } else {
+    assert.equal('telephone' in schema, false);
+  }
 
-  assert.equal(schema.areaServed.length, areas.length);
-  assert.ok(schema.areaServed.some(place => place.name.includes('St. Johns')));
-  assert.ok(schema.areaServed.some(place => place.name.includes('Forest Park edge')));
+  if (useDemoAreas) {
+    assert.ok(schema.areaServed);
+    assert.equal(schema.areaServed.length, areas.length);
+    assert.ok(schema.areaServed.some(place => place.name.includes('St. Johns')));
+    assert.ok(schema.areaServed.some(place => place.name.includes('Forest Park edge')));
+  } else if (business.serviceAreaSummary) {
+    assert.ok(schema.areaServed);
+    assert.equal(schema.areaServed.length, 1);
+    assert.equal(schema.areaServed[0].name, business.serviceAreaSummary);
+  } else {
+    assert.equal('areaServed' in schema, false);
+  }
 
-  // Mon-Fri + Sat = 6 open days; Sunday closed is omitted from openingHoursSpecification
-  assert.equal(schema.openingHoursSpecification.length, 6);
-  assert.ok(
-    schema.openingHoursSpecification.some(
-      spec => spec.dayOfWeek.endsWith('/Saturday') && spec.opens === '08:00' && spec.closes === '12:00',
-    ),
-  );
+  const expectedOpenDays = business.officeHours.filter(h => h.opens && h.closes).length;
+  if (expectedOpenDays > 0) {
+    assert.ok(schema.openingHoursSpecification);
+    assert.equal(schema.openingHoursSpecification.length, expectedOpenDays);
+  } else {
+    assert.equal('openingHoursSpecification' in schema, false);
+  }
 
   const offers = schema.hasOfferCatalog.itemListElement;
   assert.equal(offers.length, services.length);

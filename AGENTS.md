@@ -75,7 +75,8 @@ starter as a final design. Remove `plan/` and `.claude/skills/` before publishin
 
 ## File ownership (Tall Timber Tree Care)
 
-- `content/business.ts`: shared name, contact details, crew yard landmark, 7 `officeHours` records and Contact checklist.
+- `content/business.ts`: bindable setup literals (`headline`, `introduction`, `publicEmail`, `publicPhone`, `serviceArea`, `mapAddress`, `openingSchedule`, `useDemoAreas`), derived `business` object, and Contact checklist.
+- `components/arborist-details.tsx`: bindable location display fragments (`headerLocality`, `yardMapCaption`, `serviceAreaVisual`).
 - `content/services.ts`: services, guide `fromPrice` (50–10000 USD or null), `quoteOnly` and 3 `featured` trades.
 - `content/pruning-cuts.ts`: interactive Pruning Cut Planner entries linked to `content/services.ts`.
 - `content/crew.ts`: crew roster and credential patches.

@@ -1,5 +1,6 @@
 import { Felled404Art } from '../components/art/scenes';
 import { SiteLink } from '../components/site-link';
+import { business } from '../content/business';
 
 export default function NotFound() {
   return (
@@ -16,7 +17,7 @@ export default function NotFound() {
           </h1>
           <p className="mt-4 max-w-lg text-lg text-muted">
             Nothing is standing at this address anymore. Pick one of the trail signs below to head
-            back into Tall Timber Tree Care.
+            back into {business.name}.
           </p>
 
           <nav aria-label="Recovery links" className="mt-8 grid gap-4 sm:grid-cols-3">

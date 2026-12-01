@@ -1,14 +1,14 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { areas } from '../content/areas';
-import { business } from '../content/business';
+import { business, useDemoAreas } from '../content/business';
 import { crew, getCredentialById, type Credential } from '../content/crew';
 import { history } from '../content/history';
 import { formatServicePrice, services, type ServiceTrade } from '../content/services';
 import { stormLine } from '../content/storm';
 import { asset } from '../lib/paths';
+import { serviceAreaVisual } from './arborist-details';
 import { ClimbingHelmet } from './art/credential-patch';
 import { ClockIcon, EnvelopeIcon, LeafIcon, LightningIcon, PhoneIcon, SawIcon, StumpIcon } from './art/icons';
-import { ForestParkTopoMap, StumpGroundArt } from './art/scenes';
+import { StumpGroundArt } from './art/scenes';
 import { RopeClippedHeading } from './climbing-rope-reveal';
 import { HistoryRings } from './history-rings';
 import { OpenBadge } from './open-badge';
@@ -60,12 +60,14 @@ function HeroRoot({
                 {primaryActionLabel}
               </SiteLink>
               {stormActive && stormActionLabel ? (
-                <a href={business.phoneHref} className="button-hivis w-full text-sm sm:w-auto sm:text-base">
-                  <LightningIcon size={17} />
-                  <span>
-                    {stormActionLabel}: {business.phone}
-                  </span>
-                </a>
+                business.phone ? (
+                  <a href={business.phoneHref} className="button-hivis w-full text-sm sm:w-auto sm:text-base">
+                    <LightningIcon size={17} />
+                    <span>
+                      {stormActionLabel}: {business.phone}
+                    </span>
+                  </a>
+                ) : null
               ) : null}
             </div>
           </div>
@@ -93,6 +95,32 @@ function HeroEyebrow({ children }: ContentProps) {
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-moss" />
       <span>{children}</span>
     </p>
+  );
+}
+
+/** Split a headline so the closing sentence or half is highlighted in the accent colour. */
+export function renderAccentHeadline(text: string): ReactNode {
+  const trimmed = text.trim();
+  if (!trimmed) return null;
+  const sentences = trimmed.match(/[^.!?]+[.!?]*/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+  if (sentences.length > 1) {
+    const lead = sentences.slice(0, -1).join(' ');
+    const tail = sentences.at(-1)!;
+    return (
+      <>
+        {lead}{' '}
+        <em className="not-italic text-accent-ink">{tail}</em>
+      </>
+    );
+  }
+  const words = trimmed.split(/\s+/);
+  if (words.length <= 1) return trimmed;
+  const splitAt = Math.ceil(words.length / 2);
+  return (
+    <>
+      {words.slice(0, splitAt).join(' ')}{' '}
+      <em className="not-italic text-accent-ink">{words.slice(splitAt).join(' ')}</em>
+    </>
   );
 }
 
@@ -539,16 +567,20 @@ export const JobProcessTrunk = Object.assign(JobProcessRoot, {
    7. Where We Climb — USGS Forest Park topo map + clipped field clipboard
    -------------------------------------------------------------------------- */
 function ServiceAreaRoot({ children }: ContentProps) {
+  const showVisual = useDemoAreas || Boolean(business.yardMapQuery);
+  const hasHours = business.officeHoursSummary.length > 0;
   return (
     <section className="wrap border-t border-line py-16 sm:py-20 xl:pl-12" aria-labelledby="service-area-heading">
       {children}
       <div className="mt-9 grid items-start gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <ForestParkTopoMap areaList={areas} />
-        </div>
+        {showVisual ? (
+          <div className="lg:col-span-8">
+            {serviceAreaVisual}
+          </div>
+        ) : null}
         <aside
           aria-label="Crew yard and office hours"
-          className="clipboard-sheet mt-3 flex flex-col justify-between p-6 pt-8 lg:col-span-4 lg:mt-0"
+          className={`clipboard-sheet mt-3 flex flex-col justify-between p-6 pt-8 lg:mt-0 ${showVisual ? 'lg:col-span-4' : 'lg:col-span-6'}`}
         >
           {/* Stamped steel clipboard clasp */}
           <div
@@ -561,41 +593,63 @@ function ServiceAreaRoot({ children }: ContentProps) {
           </div>
 
           <div>
-            <p className="font-mono-stamp text-xs font-bold uppercase tracking-[0.16em] text-muted">
-              Crew yard
-            </p>
-            <p className="mt-2 font-display text-lg font-bold leading-snug text-ink">
-              {business.yardLandmark}
-            </p>
-            <p className="mt-1.5 text-sm text-muted">
-              Visits by appointment only — most quotes happen right at your property.
-            </p>
-
-            <div className="mt-6 border-t-2 border-dashed border-line pt-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="inline-flex items-center gap-1.5 font-display text-base font-bold text-ink">
-                  <ClockIcon size={18} />
-                  <span>Office hours</span>
+            {business.yardLandmark ? (
+              <>
+                <p className="font-mono-stamp text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                  Crew yard
                 </p>
-                <OpenBadge hours={business.officeHours} />
+                <p className="mt-2 font-display text-lg font-bold leading-snug text-ink">
+                  {business.yardLandmark}
+                </p>
+                <p className="mt-1.5 text-sm text-muted">
+                  Visits by appointment only — most quotes happen right at your property.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-mono-stamp text-xs font-bold uppercase tracking-[0.16em] text-muted">
+                  Free site visits
+                </p>
+                <p className="mt-2 text-sm text-muted">
+                  Most quotes happen right at your property. Send an enquiry and we&apos;ll arrange a visit.
+                </p>
+              </>
+            )}
+
+            {hasHours ? (
+              <div className="mt-6 border-t-2 border-dashed border-line pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="inline-flex items-center gap-1.5 font-display text-base font-bold text-ink">
+                    <ClockIcon size={18} />
+                    <span>Office hours</span>
+                  </p>
+                  <OpenBadge hours={business.officeHours} />
+                </div>
+                <dl className="mt-3 space-y-1.5 font-mono-stamp text-sm">
+                  {business.officeHoursSummary.map(row => (
+                    <div key={row.days} className="flex justify-between border-b border-line/70 pb-1">
+                      <dt className="text-muted">{row.days}</dt>
+                      <dd className="font-bold text-ink">{row.hours}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <TimeZoneNote />
               </div>
-              <dl className="mt-3 space-y-1.5 font-mono-stamp text-sm">
-                {business.officeHoursSummary.map(row => (
-                  <div key={row.days} className="flex justify-between border-b border-line/70 pb-1">
-                    <dt className="text-muted">{row.days}</dt>
-                    <dd className="font-bold text-ink">{row.hours}</dd>
-                  </div>
-                ))}
-              </dl>
-              <TimeZoneNote />
-            </div>
+            ) : null}
           </div>
 
           <div className="mt-6 border-t border-line pt-4 text-sm">
-            <a href={business.phoneHref} className="inline-flex items-center gap-2 font-mono-stamp text-base font-bold text-accent-ink underline">
-              <PhoneIcon size={17} />
-              <span>{business.phone}</span>
-            </a>
+            {business.phone ? (
+              <a href={business.phoneHref} className="inline-flex items-center gap-2 font-mono-stamp text-base font-bold text-accent-ink underline">
+                <PhoneIcon size={17} />
+                <span>{business.phone}</span>
+              </a>
+            ) : (
+              <a href={`mailto:${business.email}`} className="inline-flex items-center gap-2 font-mono-stamp text-sm font-bold text-accent-ink underline wrap-anywhere">
+                <EnvelopeIcon size={17} />
+                <span>{business.email}</span>
+              </a>
+            )}
           </div>
         </aside>
       </div>

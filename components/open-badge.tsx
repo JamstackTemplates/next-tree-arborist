@@ -18,11 +18,14 @@ export function OpenBadge({
   const [label, setLabel] = useState('Office hours');
 
   useEffect(() => {
+    if (hours.length === 0) return;
     const update = () => setLabel(openingLabel(hours, site.timeZone));
     update();
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, [hours]);
+
+  if (hours.length === 0) return null;
 
   const isOpen = label.startsWith('Open now');
 

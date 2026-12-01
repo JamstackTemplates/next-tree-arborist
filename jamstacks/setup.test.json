@@ -1,0 +1,29 @@
+{
+  "domain": "oak-crown-trees.example",
+  "values": {
+    "name": "Oak & Crown Tree Surgery",
+    "timeZone": "Europe/London",
+    "description": "Qualified tree surgeons across Bristol & Bath for crown reductions, sectional felling, stump removal, surveys and windblow clearing.",
+    "headline": "Tall canopies. Safe removals.",
+    "introduction": "Qualified tree surgeons for felling, crown care and stump grinding across Bristol & Bath. We rig safely, chip brash cleanly—leaving every garden tidy—and quote in writing upfront.",
+    "email": "hello@oak-crown-trees.example",
+    "phone": "+44 117 496 0412",
+    "serviceArea": "Bristol & North Somerset",
+    "address": {
+      "streetAddress": "Unit 4, Ashton Timber Yard, Winterstoke Road",
+      "addressLocality": "Bristol",
+      "addressRegion": "Somerset",
+      "postalCode": "BS3 2LQ",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "07:30–17:30",
+      "tuesday": "07:30–17:30",
+      "wednesday": "07:30–17:30",
+      "thursday": "07:30–17:30",
+      "friday": "07:30–16:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

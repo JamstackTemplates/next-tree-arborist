@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { yardMapCaption } from '../../components/arborist-details';
 import { ClockIcon, EnvelopeIcon, PhoneIcon } from '../../components/art/icons';
 import { CopyEmail } from '../../components/copy-email';
 import { GoogleMap } from '../../components/google-map';
@@ -127,63 +128,73 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border-t border-line pt-4">
-                <h2 className="font-display text-xl font-bold text-ink">Office &amp; storm phone</h2>
-                <a
-                  className="mt-1 inline-flex items-center gap-2 font-mono-stamp text-lg font-bold text-accent-ink underline"
-                  href={business.phoneHref}
-                >
-                  <PhoneIcon size={18} />
-                  <span>{business.phone}</span>
-                </a>
-              </div>
-
-              <div className="border-t border-line pt-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="inline-flex items-center gap-1.5 font-display text-xl font-bold text-ink">
-                    <ClockIcon size={18} />
-                    <span>Office hours</span>
-                  </h2>
-                  <OpenBadge hours={business.officeHours} />
+              {business.phone ? (
+                <div className="border-t border-line pt-4">
+                  <h2 className="font-display text-xl font-bold text-ink">Office &amp; storm phone</h2>
+                  <a
+                    className="mt-1 inline-flex items-center gap-2 font-mono-stamp text-lg font-bold text-accent-ink underline"
+                    href={business.phoneHref}
+                  >
+                    <PhoneIcon size={18} />
+                    <span>{business.phone}</span>
+                  </a>
                 </div>
-                <dl className="mt-3 space-y-1.5 font-mono-stamp text-sm">
-                  {business.officeHoursSummary.map(row => (
-                    <div key={row.days} className="flex justify-between border-b border-line/70 pb-1">
-                      <dt className="text-muted">{row.days}</dt>
-                      <dd className="font-bold text-ink">{row.hours}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <TimeZoneNote />
-              </div>
+              ) : null}
 
-              <div className="border-t border-line pt-4">
-                <h2 className="font-display text-xl font-bold text-ink">Crew yard</h2>
-                <p className="mt-1 text-sm text-ink">{business.yardLandmark}.</p>
-                <p className="mt-1 font-mono-stamp text-xs font-bold uppercase tracking-wider text-muted">
-                  Visits by appointment only
-                </p>
-              </div>
+              {business.officeHoursSummary.length > 0 ? (
+                <div className="border-t border-line pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="inline-flex items-center gap-1.5 font-display text-xl font-bold text-ink">
+                      <ClockIcon size={18} />
+                      <span>Office hours</span>
+                    </h2>
+                    <OpenBadge hours={business.officeHours} />
+                  </div>
+                  <dl className="mt-3 space-y-1.5 font-mono-stamp text-sm">
+                    {business.officeHoursSummary.map(row => (
+                      <div key={row.days} className="flex justify-between border-b border-line/70 pb-1">
+                        <dt className="text-muted">{row.days}</dt>
+                        <dd className="font-bold text-ink">{row.hours}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <TimeZoneNote />
+                </div>
+              ) : null}
+
+              {business.yardLandmark ? (
+                <div className="border-t border-line pt-4">
+                  <h2 className="font-display text-xl font-bold text-ink">Crew yard</h2>
+                  <p className="mt-1 text-sm text-ink">{business.yardLandmark}.</p>
+                  <p className="mt-1 font-mono-stamp text-xs font-bold uppercase tracking-wider text-muted">
+                    Visits by appointment only
+                  </p>
+                </div>
+              ) : null}
             </div>
           </aside>
         </div>
 
-        {/* Optional GoogleMap for Cathedral Park, Portland, OR */}
-        <section className="mt-12" aria-labelledby="crew-yard-map-heading">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="crew-yard-map-heading" className="font-display text-2xl font-bold text-ink">
-              Area around our crew yard
-            </h2>
-            <p className="font-mono-stamp text-xs uppercase tracking-wider text-muted">
-              Cathedral Park · St. Johns Bridge · Portland, OR
-            </p>
-          </div>
-          <GoogleMap
-            address={business.yardMapQuery}
-            title="Area around our crew yard"
-            className="overflow-hidden rounded-ui border-2 border-bark bg-surface"
-          />
-        </section>
+        {/* Optional GoogleMap */}
+        {business.yardMapQuery ? (
+          <section className="mt-12" aria-labelledby="crew-yard-map-heading">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="crew-yard-map-heading" className="font-display text-2xl font-bold text-ink">
+                Area around our crew yard
+              </h2>
+              {yardMapCaption ? (
+                <p className="font-mono-stamp text-xs uppercase tracking-wider text-muted">
+                  {yardMapCaption}
+                </p>
+              ) : null}
+            </div>
+            <GoogleMap
+              address={business.yardMapQuery}
+              title="Area around our crew yard"
+              className="overflow-hidden rounded-ui border-2 border-bark bg-surface"
+            />
+          </section>
+        ) : null}
       </div>
     </>
   );

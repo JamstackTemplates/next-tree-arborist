@@ -1,12 +1,30 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, summarizeOpeningHours, type OpeningHours } from '../lib/hours.ts';
 
-/**
- * Shared business details for Tall Timber Tree Care (fictitious sample business).
- * Edit contact details, landmark, office hours and enquiry metadata here.
- * Also update site.config.json's `name` when renaming the business.
- */
+/** Homepage hero headline. */
+export const headline: string = "Big trees, brought down to size.";
+/** Plain-text introduction used on the homepage, fallback metadata and structured data. */
+export const introduction: string = "Certified arborists for removals, pruning and stump grinding across north and northwest Portland. We climb, rig and clean up, and you get a written quote before anyone starts a saw.";
+/** Public contact email address, always visible on Contact and Footer. */
+export const publicEmail = "hello@next-tree-arborist.jamstacks.net";
+/** Formatted public phone number used for office calls and the storm line, or "" when omitted. */
+export const publicPhone: string = "(503) 555-0148";
+/** Public service region label, or "" when omitted. */
+export const serviceArea: string = "North & Northwest Portland";
+/** Physical crew yard address used on the public site, map embed and structured data, or "" when omitted. */
+export const mapAddress: string = "Crew yard by Cathedral Park, under the St. Johns Bridge, Portland, OR, 97203, US";
+/** Weekly office hours in local time, or "" when omitted. */
+export const openingSchedule: string = "Mo-Fr 07:00–17:00; Sa 08:00–12:00";
+/** True on the unmodified demo template; switched to false when location or service area is customized. */
+export const useDemoAreas: boolean = true;
+
+function telHref(phone: string): string {
+  const cleaned = phone.replace(/[^\d+]/g, '');
+  return cleaned ? `tel:${cleaned}` : '';
+}
+
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
+  /** Public display name from site.config.json. */
   name: string;
   /** Short headline for the home page and metadata fallback. */
   tagline: string;
@@ -14,17 +32,17 @@ export interface Business {
   introduction: string;
   /** Public contact email address, always visible on Contact and Footer. */
   email: string;
-  /** Formatted public phone number used for office calls and the storm line. */
+  /** Formatted public phone number used for office calls and the storm line, or "" when omitted. */
   phone: string;
-  /** E.164 phone value for tel: links. */
+  /** Tel link value for phone numbers, or "" when omitted. */
   phoneHref: string;
-  /** Public crew yard landmark (visits by appointment only; no street number). */
+  /** Public crew yard address/landmark, or "" when omitted. */
   yardLandmark: string;
-  /** Short map query for the optional Google Map embed. */
+  /** Map query for the Google Map embed, or "" when omitted. */
   yardMapQuery: string;
-  /** Service region summary. */
+  /** Service region summary, or "" when omitted. */
   serviceAreaSummary: string;
-  /** Seven weekday office-hours records in the site's IANA timeZone (America/Los_Angeles). */
+  /** Seven weekday office-hours records in the site's IANA timeZone, or [] when omitted. */
   officeHours: readonly OpeningHours[];
   /** Human-readable grouped office hours for compact display. */
   officeHoursSummary: readonly { days: string; hours: string }[];
@@ -39,31 +57,20 @@ export interface Business {
   };
 }
 
+const parsedOfficeHours = parseOpeningHours(openingSchedule);
+
 export const business: Business = {
-  name: 'Tall Timber Tree Care',
-  tagline: 'Big trees, brought down to size.',
-  introduction:
-    'Certified arborists in north and northwest Portland for tree removal, pruning, stump grinding, risk assessments and storm call-outs.',
-  email: 'hello@next-tree-arborist.jamstacks.net',
-  phone: '(503) 555-0148',
-  phoneHref: 'tel:+15035550148',
-  yardLandmark: 'Crew yard by Cathedral Park, under the St. Johns Bridge, Portland, OR 97203',
-  yardMapQuery: 'Cathedral Park, Portland, OR',
-  serviceAreaSummary: 'North and northwest Portland and the hills around Forest Park',
-  officeHours: [
-    { day: 'Monday', opens: '07:00', closes: '17:00' },
-    { day: 'Tuesday', opens: '07:00', closes: '17:00' },
-    { day: 'Wednesday', opens: '07:00', closes: '17:00' },
-    { day: 'Thursday', opens: '07:00', closes: '17:00' },
-    { day: 'Friday', opens: '07:00', closes: '17:00' },
-    { day: 'Saturday', opens: '08:00', closes: '12:00' },
-    { day: 'Sunday' },
-  ],
-  officeHoursSummary: [
-    { days: 'Mon–Fri', hours: '07:00–17:00' },
-    { days: 'Sat', hours: '08:00–12:00' },
-    { days: 'Sun', hours: 'Closed' },
-  ],
+  name: config.name,
+  tagline: headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  phoneHref: telHref(publicPhone),
+  yardLandmark: mapAddress,
+  yardMapQuery: mapAddress,
+  serviceAreaSummary: serviceArea,
+  officeHours: parsedOfficeHours,
+  officeHoursSummary: summarizeOpeningHours(parsedOfficeHours),
   enquiries: {
     title: 'Ask for a quote',
     introduction:

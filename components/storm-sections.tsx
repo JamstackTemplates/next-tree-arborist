@@ -238,19 +238,21 @@ function StormCallBand({
         </h2>
         <p className="mt-2 font-mono-stamp text-base font-bold text-ink">{note}</p>
 
-        <div className="mt-6">
-          <a
-            href={business.phoneHref}
-            className={
-              active
-                ? 'button-hivis px-6 py-4 text-[clamp(1.6rem,5vw,2.8rem)]'
-                : 'button button-quiet px-6 py-4 font-mono-stamp text-[clamp(1.6rem,5vw,2.8rem)]'
-            }
-          >
-            <PhoneIcon size={30} />
-            <span>{business.phone}</span>
-          </a>
-        </div>
+        {business.phone ? (
+          <div className="mt-6">
+            <a
+              href={business.phoneHref}
+              className={
+                active
+                  ? 'button-hivis px-6 py-4 text-[clamp(1.6rem,5vw,2.8rem)]'
+                  : 'button button-quiet px-6 py-4 font-mono-stamp text-[clamp(1.6rem,5vw,2.8rem)]'
+              }
+            >
+              <PhoneIcon size={30} />
+              <span>{business.phone}</span>
+            </a>
+          </div>
+        ) : null}
 
         <div className="mt-7 border-t border-line pt-6 text-base text-muted">
           <p>{nonUrgentCopy}</p>

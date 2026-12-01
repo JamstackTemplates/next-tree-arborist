@@ -1,0 +1,512 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main headline shown in the homepage hero."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your tree care company in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "The area you serve, such as North & Northwest Portland."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Crew yard address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Office hours",
+        "description": "Use 24-hour times such as 07:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:00–12:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/page.tsx": "b9c4a3122088d71ca25d00e15918bc81dffff279766b05d7bc70f1234a08a517",
+    "components/arborist-details.tsx": "e520f162c80c22b01e10d47e339538260b17cd3b6141a89585151f1193bc921a",
+    "components/pruning-planner.tsx": "7c9ed2e4735f0db6ea85920d2e3070fdbb59cced1ee62aace191b17b51817163",
+    "content/business.ts": "06d9a20209326e84675283d0fb3fd0049116f2c4f7dd7cc2458e5f81ee302cf4",
+    "content/crew.ts": "26247c07e0e228e8620c6bd15d444a83eea5a44c772fbf5ee56611fbbd7b64e0",
+    "content/history.ts": "dd5e22a63bd73dafa30c4cac5bfd689cdcc79099ad60318040bcdd340b3cff2d",
+    "content/services.ts": "6cce051becfaddb1c22a7f78fa9668cb04857faa7fed0fc619db836ae540491b",
+    "site.config.json": "62026fd67190c03a104edc701a1d5bbe4535c790815b8666579d1a60072450f7"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Big trees, brought down to size.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Certified arborists for removals, pruning and stump grinding across north and northwest Portland. We climb, rig and clean up, and you get a written quote before anyone starts a saw.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-tree-arborist.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(503) 555-0148\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"North & Northwest Portland\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Crew yard by Cathedral Park, under the St. Johns Bridge, Portland, OR, 97203, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 07:00–17:00; Sa 08:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Certified arborists for removals, pruning and stump grinding across north and northwest Portland. We climb, rig and clean up, and you get a written quote before anyone starts a saw.\"",
+      "format": "tsValue",
+      "replace": "Certified arborists for removals, pruning and stump grinding across our local area. We climb, rig and clean up, and you get a written quote before anyone starts a saw."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "export const useDemoAreas: boolean = true;",
+      "replace": "export const useDemoAreas: boolean = false;"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/arborist-details.tsx",
+      "find": "\"Portland\"",
+      "format": "tsValue",
+      "fromField": "address.addressLocality"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/arborist-details.tsx",
+      "find": "\"Cathedral Park · St. Johns Bridge · Portland, OR\"",
+      "format": "tsValue",
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "components/arborist-details.tsx",
+      "find": "(\n  <ForestParkTopoMap areaList={areas} />\n)",
+      "replace": "(\n  <YardLocationMap />\n)"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Forest Park windstorms",
+      "replace": "winter windstorms"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "in St. Johns ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea",
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "North Portland, Forest Park slopes and the river corridor",
+      "format": "jsxText",
+      "fromField": "serviceArea",
+      "empty": "Our local service area"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "We keep our yard beneath the St. Johns Bridge so our trucks stay close to the big conifers\n            and street maples between St. Johns, Linnton, Nob Hill and Sylvan.",
+      "replace": "Our crew and trucks work across the local neighbourhoods, keeping access straightforward for both tight urban yards and larger wooded plots."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "components/pruning-planner.tsx",
+      "find": "Portland lot",
+      "replace": "residential lot"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/services.ts",
+      "find": "Portland street-use",
+      "replace": "Local street-use"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/crew.ts",
+      "find": "around Forest Park in 2006 and founded Tall Timber",
+      "replace": "in 2006 and founded the company"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/history.ts",
+      "find": "Tall Timber out of a rented St. Johns garage",
+      "replace": "the business out of a rented garage"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/history.ts",
+      "find": "Nob Hill bungalows",
+      "replace": "tightly spaced homes"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/history.ts",
+      "find": "across North Portland",
+      "replace": "to local gardens"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/history.ts",
+      "find": "from Linnton to Kenton",
+      "replace": "across the area"
+    }
+  ]
+}

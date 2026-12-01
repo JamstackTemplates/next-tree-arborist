@@ -6,13 +6,15 @@ import {
   StormSafetyPanel,
   TriageLadder,
 } from '../../components/storm-sections';
+import { serviceArea } from '../../content/business';
 import { stormLine, stormLineMessage } from '../../content/storm';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Storm Line & Triage',
-  description:
-    'What to do when a tree or heavy limb comes down in north and northwest Portland: power-line safety rules, priority triage ladder and storm call-out phone.',
+  description: serviceArea
+    ? `What to do when a tree or heavy limb comes down in ${serviceArea}: power-line safety rules, priority triage ladder and storm call-out phone.`
+    : 'What to do when a tree or heavy limb comes down: power-line safety rules, priority triage ladder and storm call-out phone.',
   alternates: { canonical: absoluteUrl('/storm/') },
 };
 

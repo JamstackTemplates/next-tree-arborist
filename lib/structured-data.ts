@@ -1,5 +1,5 @@
 import { areas } from '../content/areas.ts';
-import { business } from '../content/business.ts';
+import { business, mapAddress, serviceArea, useDemoAreas } from '../content/business.ts';
 import { services, type TreeService } from '../content/services.ts';
 import { absoluteUrl } from './paths.ts';
 
@@ -38,6 +38,15 @@ export function businessStructuredData() {
       closes: entry.closes,
     }));
 
+  const areaServed = useDemoAreas
+    ? areas.map(area => ({
+        '@type': 'Place',
+        name: `${area.name}, Portland, OR`,
+      }))
+    : serviceArea
+      ? [{ '@type': 'Place', name: serviceArea }]
+      : [];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -46,18 +55,9 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Portland',
-      addressRegion: 'OR',
-      postalCode: '97203',
-      addressCountry: 'US',
-    },
-    areaServed: areas.map(area => ({
-      '@type': 'Place',
-      name: `${area.name}, Portland, OR`,
-    })),
-    openingHoursSpecification,
+    ...(mapAddress ? { address: mapAddress } : {}),
+    ...(areaServed.length ? { areaServed } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Arborist services',
